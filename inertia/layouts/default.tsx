@@ -3,6 +3,7 @@ import { toast, Toaster } from 'sonner'
 import { usePage } from '@inertiajs/react'
 import { ReactElement, useEffect } from 'react'
 import { Form, Link } from '@adonisjs/inertia/react'
+import { Avatar, AvatarFallback, AvatarImage } from '~/components/ui/avatar'
 
 export default function Layout({ children }: { children: ReactElement<Data.SharedProps> }) {
   useEffect(() => {
@@ -15,8 +16,8 @@ export default function Layout({ children }: { children: ReactElement<Data.Share
 
   return (
     <>
-      <header>
-        <div>
+      <header className="fixed top-0 left-0 w-full bg-background border-b">
+        <div className="container mx-auto flex items-center justify-between py-4">
           <div>
             <Link route="home">
               <svg
@@ -34,18 +35,30 @@ export default function Layout({ children }: { children: ReactElement<Data.Share
             </Link>
           </div>
           <div>
-            <nav>
+            <nav className="flex items-center gap-3">
               {children.props.user ? (
                 <>
-                  <span>{children.props.user.initials}</span>
+                  <Avatar>
+                    <AvatarImage
+                      src={children.props.user.avatarUrl}
+                      alt={children.props.user.fullName ?? 'Avatar'}
+                    />
+                    <AvatarFallback>{children.props.user.initials}</AvatarFallback>
+                  </Avatar>
                   <Form route="session.destroy">
-                    <button type="submit"> Logout </button>
+                    <button type="submit" className="px-2 hover:underline cursor-pointer">
+                      Logout
+                    </button>
                   </Form>
                 </>
               ) : (
                 <>
-                  <Link route="new_account.create">Signup</Link>
-                  <Link route="session.create">Login</Link>
+                  <Link route="new_account.create" className="px-2 hover:underline">
+                    Signup
+                  </Link>
+                  <Link route="session.create" className="px-2 hover:underline">
+                    Login
+                  </Link>
                 </>
               )}
             </nav>

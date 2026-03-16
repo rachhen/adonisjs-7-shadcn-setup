@@ -1,73 +1,83 @@
 import { Form } from '@adonisjs/inertia/react'
+import { Button } from '~/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card'
+import { Field, FieldError, FieldLabel } from '~/components/ui/field'
+import { Input } from '~/components/ui/input'
+import { Spinner } from '~/components/ui/spinner'
 
 export default function Signup() {
   return (
-    <div className="form-container">
-      <div>
-        <h1> Signup </h1>
-        <p>Enter your details below to create your account</p>
-      </div>
+    <div className="max-w-sm mx-auto py-8 flex justify-center flex-col min-h-screen">
+      <Card>
+        <CardHeader>
+          <CardTitle>Sign Up</CardTitle>
+          <CardDescription>Enter your details below to create your account.</CardDescription>
+        </CardHeader>
 
-      <div>
-        <Form route="new_account.store">
-          {({ errors }) => (
-            <>
-              <div>
-                <label htmlFor="fullName">Full name</label>
-                <input
-                  type="text"
-                  name="fullName"
-                  id="fullName"
-                  data-invalid={errors.fullName ? 'true' : undefined}
-                />
-                {errors.fullName && <div>{errors.fullName}</div>}
-              </div>
+        <CardContent>
+          <Form route="new_account.store">
+            {({ errors, processing }) => (
+              <div className="space-y-6">
+                <Field>
+                  <FieldLabel htmlFor="fullName">Full name</FieldLabel>
+                  <Input
+                    type="text"
+                    name="fullName"
+                    id="fullName"
+                    data-invalid={errors.fullName ? 'true' : undefined}
+                  />
+                  {errors.fullName && <FieldError errors={[{ message: errors.fullName }]} />}
+                </Field>
 
-              <div>
-                <label htmlFor="email">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  autoComplete="email"
-                  data-invalid={errors.email ? 'true' : undefined}
-                />
-                {errors.email && <div>{errors.email}</div>}
-              </div>
+                <Field>
+                  <FieldLabel htmlFor="email">Email</FieldLabel>
+                  <Input
+                    type="email"
+                    name="email"
+                    id="email"
+                    autoComplete="email"
+                    data-invalid={errors.email ? 'true' : undefined}
+                  />
+                  {errors.email && <FieldError errors={[{ message: errors.email }]} />}
+                </Field>
 
-              <div>
-                <label htmlFor="password">Password</label>
-                <input
-                  type="password"
-                  name="password"
-                  id="password"
-                  autoComplete="new-password"
-                  data-invalid={errors.password ? 'true' : undefined}
-                />
-                {errors.password && <div>{errors.password}</div>}
-              </div>
+                <Field>
+                  <FieldLabel htmlFor="password">Password</FieldLabel>
+                  <Input
+                    type="password"
+                    name="password"
+                    id="password"
+                    autoComplete="new-password"
+                    data-invalid={errors.password ? 'true' : undefined}
+                  />
+                  {errors.password && <FieldError errors={[{ message: errors.password }]} />}
+                </Field>
 
-              <div>
-                <label htmlFor="passwordConfirmation">Confirm password</label>
-                <input
-                  type="password"
-                  name="passwordConfirmation"
-                  id="passwordConfirmation"
-                  autoComplete="new-password"
-                  data-invalid={errors.passwordConfirmation ? 'true' : undefined}
-                />
-                {errors.passwordConfirmation && <div>{errors.passwordConfirmation}</div>}
-              </div>
+                <Field>
+                  <FieldLabel htmlFor="passwordConfirmation">Confirm password</FieldLabel>
+                  <Input
+                    type="password"
+                    name="passwordConfirmation"
+                    id="passwordConfirmation"
+                    autoComplete="new-password"
+                    data-invalid={errors.passwordConfirmation ? 'true' : undefined}
+                  />
+                  {errors.passwordConfirmation && (
+                    <FieldError errors={[{ message: errors.passwordConfirmation }]} />
+                  )}
+                </Field>
 
-              <div>
-                <button type="submit" className="button">
-                  Sign up
-                </button>
+                <div>
+                  <Button type="submit" disabled={processing}>
+                    {processing && <Spinner />}
+                    Sign up
+                  </Button>
+                </div>
               </div>
-            </>
-          )}
-        </Form>
-      </div>
+            )}
+          </Form>
+        </CardContent>
+      </Card>
     </div>
   )
 }
