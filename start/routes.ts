@@ -7,9 +7,12 @@
 |
 */
 
-import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
+import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
+import openapi from '@foadonis/openapi/services/main'
+
+openapi.registerRoutes()
 
 router.on('/').renderInertia('home', {}).as('home')
 
@@ -28,3 +31,13 @@ router
     router.post('logout', [controllers.Session, 'destroy'])
   })
   .use(middleware.auth())
+
+router
+  .group(() => {
+    router.get('posts', [controllers.api.v1.Posts, 'index'])
+    router.post('posts', [controllers.api.v1.Posts, 'create'])
+  })
+  .prefix('api/v1')
+  .as('api.v1')
+  // .use(middleware.auth())
+  .use(middleware.forceJsonResponse())

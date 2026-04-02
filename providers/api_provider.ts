@@ -1,13 +1,17 @@
 import { HttpContext } from '@adonisjs/core/http'
-import { BaseSerializer } from '@adonisjs/core/transformers'
 import { type SimplePaginatorMetaKeys } from '@adonisjs/lucid/types/querybuilder'
+import {
+  LUCID_PAGINATOR_METADATA_SCHEMA,
+  OpenAPISerializer,
+  type PaginationMetadataSchema,
+} from '@foadonis/openapi/transformers'
 
 /**
  * Custom serializer for API responses that ensures consistent JSON structure
  * across all API endpoints. Wraps response data in a 'data' property and handles
  * pagination metadata for Lucid ORM query results.
  */
-class ApiSerializer extends BaseSerializer<{
+export default class ApiSerializer extends OpenAPISerializer<{
   Wrap: 'data'
   PaginationMetaData: SimplePaginatorMetaKeys
 }> {
@@ -31,12 +35,19 @@ class ApiSerializer extends BaseSerializer<{
     }
     return metaData
   }
+
+  /**
+   * Defines the OpenAPI schema for the pagination metadata.
+   */
+  definePaginationMetaDataSchema(): PaginationMetadataSchema<SimplePaginatorMetaKeys> {
+    return LUCID_PAGINATOR_METADATA_SCHEMA
+  }
 }
 
 /**
  * Single instance of ApiSerializer used across the application
  */
-const serializer = new ApiSerializer()
+export const serializer = new ApiSerializer()
 const serialize = serializer.serialize.bind(serializer) as ApiSerializer['serialize'] & {
   withoutWrapping: ApiSerializer['serializeWithoutWrapping']
 }
