@@ -1,12 +1,69 @@
 {
-  "extends": "@adonisjs/tsconfig/tsconfig.app.json",
   "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "lib": [
+      "esnext"
+    ],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "isolatedModules": true,
+    "removeComments": true,
+    "esModuleInterop": true,
+    "strictNullChecks": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "strictPropertyInitialization": true,
+    "experimentalDecorators": true,
+    "noImplicitAny": true,
+    "strictBindCallApply": true,
+    "strictFunctionTypes": true,
+    "noImplicitThis": true,
+    "skipLibCheck": true,
+    "declaration": false,
+    "sourceMap": true,
+    "rewriteRelativeImportExtensions": true,
+    "emitDecoratorMetadata": true,
+    "types": [
+      "@types/node"
+    ],
     "rootDir": "./",
     "jsx": "react",
     "outDir": "./build",
     "paths": {
-      "~/*": ["./inertia/*"]
-    }
+      "~/*": [
+        "./inertia/*"
+      ],
+      "#audit_resolvers/*": [
+        "./app/audit_resolvers/*.js"
+      ]
+    },
+    "useDefineForClassFields": true,
+    "moduleDetection": "force",
+    "moduleResolution": "nodenext",
+    "resolveJsonModule": true,
+    "resolvePackageJsonExports": true,
+    "resolvePackageJsonImports": true,
+    "preserveConstEnums": true,
+    "allowImportingTsExtensions": true
   },
-  "references": [{ "path": "./tsconfig.inertia.json" }]
+  "ts-node": {
+    "swc": true
+  },
+  "include": [
+    "/Users/macos/Sandbox/adonisjs-7/**/*",
+    "/Users/macos/Sandbox/adonisjs-7/.adonisjs/server/**/*"
+  ],
+  "exclude": [
+    "/Users/macos/Sandbox/adonisjs-7/inertia/**",
+    "/Users/macos/Sandbox/adonisjs-7/node_modules/**",
+    "/Users/macos/Sandbox/adonisjs-7/build/**",
+    "/Users/macos/Sandbox/adonisjs-7/bower_components/**",
+    "/Users/macos/Sandbox/adonisjs-7/jspm_packages/**"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.inertia.json"
+    }
+  ]
 }

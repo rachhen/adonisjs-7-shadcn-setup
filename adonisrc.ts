@@ -30,6 +30,7 @@ export default defineConfig({
     () => import('@adonisjs/lucid/commands'),
     () => import('@adonisjs/session/commands'),
     () => import('@adonisjs/inertia/commands'),
+    () => import('adonis-sail/commands')
   ],
 
   /*
@@ -59,6 +60,7 @@ export default defineConfig({
     () => import('@adonisjs/inertia/inertia_provider'),
     () => import('@adonisjs/auth/auth_provider'),
     () => import('#providers/api_provider'),
+    () => import('@adogrove/adonis-auditing/auditing_provider')
   ],
 
   /*
@@ -135,4 +137,7 @@ export default defineConfig({
     ],
     buildStarting: [() => import('@adonisjs/vite/build_hook')],
   },
+  directories: {
+    audit_resolvers: 'app/audit_resolvers'
+  }
 })
